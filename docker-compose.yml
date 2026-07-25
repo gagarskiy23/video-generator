@@ -1,0 +1,14 @@
+services:
+  web:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_PROVIDER: ${NEXT_PUBLIC_PROVIDER:-mock}
+    image: kadr-video-generator
+    container_name: kadr
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      - VIDEO_MODEL_API_KEY=${VIDEO_MODEL_API_KEY:-}
+      - VIDEO_MODEL_ENDPOINT=${VIDEO_MODEL_ENDPOINT:-}
+    restart: unless-stopped
