@@ -1,17 +1,13 @@
-# --- Зависимости ---
-FROM node:22-alpine AS deps
+# --- Сборка (зависимости + build в одной стадии: меньше слой на диске) ---
+FROM node:22-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
-
-# --- Сборка ---
-FROM node:22-alpine AS build
-WORKDIR /app
-COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ARG NEXT_PUBLIC_PROVIDER=mock
 ENV NEXT_PUBLIC_PROVIDER=$NEXT_PUBLIC_PROVIDER
 ENV NEXT_TELEMETRY_DISABLED=1
+ENV NODE_OPTIONS=--max-old-space-size=640
 RUN npm run build
 
 # --- Рантайм ---
